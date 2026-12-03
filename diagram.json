@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -57.6, "left": 225.64, "attrs": {} },
+    { "type": "wokwi-a4988", "id": "drv1", "top": 4.8, "left": 388.8, "attrs": {} },
+    { "type": "wokwi-a4988", "id": "drv2", "top": 4.8, "left": 110.4, "attrs": {} },
+    {
+      "type": "wokwi-mpu6050",
+      "id": "imu1",
+      "top": -159.38,
+      "left": 242.32,
+      "rotate": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-stepper-motor",
+      "id": "stepper1",
+      "top": -45.47,
+      "left": 544.89,
+      "rotate": 90,
+      "attrs": { "size": "17" }
+    },
+    {
+      "type": "wokwi-stepper-motor",
+      "id": "stepper2",
+      "top": -56.73,
+      "left": -161.69,
+      "rotate": 270,
+      "attrs": { "size": "17" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 207.8,
+      "left": 240,
+      "attrs": { "color": "green", "xray": "1" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:3V3", "imu1:VCC", "red", [ "h-47.85", "v-76.8" ] ],
+    [ "imu1:GND", "esp:GND.2", "black", [ "v27.36", "h66.88" ] ],
+    [ "imu1:SCL", "esp:14", "violet", [ "v17.76", "h-67.52", "v163.2" ] ],
+    [ "imu1:SDA", "esp:27", "blue", [ "v27.36", "h-67.52", "v144" ] ],
+    [ "drv1:SLEEP", "drv1:RESET", "green", [ "h-19.2", "v-9.6" ] ],
+    [ "drv2:SLEEP", "drv2:RESET", "green", [ "h-19.2", "v-9.6" ] ],
+    [ "drv1:DIR", "esp:23", "gold", [ "h-28.8", "v-105.6" ] ],
+    [ "esp:22", "drv1:STEP", "#8f4814", [ "h28.8", "v76.8" ] ],
+    [ "drv2:DIR", "esp:32", "gold", [ "h-28.8", "v19.2", "h96", "v-67.2" ] ],
+    [ "drv2:STEP", "esp:33", "#8f4814", [ "h-48", "v38.4", "h124.8", "v-67.2" ] ],
+    [ "drv2:1B", "stepper2:A-", "cyan", [ "h0" ] ],
+    [ "drv2:1A", "stepper2:A+", "limegreen", [ "h0" ] ],
+    [ "drv2:2A", "stepper2:B+", "magenta", [ "h0" ] ],
+    [ "drv2:2B", "stepper2:B-", "purple", [ "h0" ] ],
+    [ "drv1:1B", "stepper1:A-", "cyan", [ "h57.75", "v-28.72" ] ],
+    [ "stepper1:A+", "drv1:1A", "limegreen", [ "h-67.2", "v9.52" ] ],
+    [ "drv1:2A", "stepper1:B+", "magenta", [ "h67.35", "v9.68" ] ],
+    [ "drv1:2B", "stepper1:B-", "purple", [ "h48.15", "v28.89" ] ],
+    [ "esp:25", "btn1:1.l", "white", [ "v0", "h-57.45", "v172.8" ] ],
+    [ "btn1:2.l", "esp:GND.1", "black", [ "h-38.4", "v0.2" ] ]
+  ],
+  "dependencies": {}
+}

@@ -31,6 +31,13 @@ void setup(){
         }
     }
 
+    pinMode(MOTOR1_DIR, OUTPUT);
+    pinMode(MOTOR2_DIR, OUTPUT);
+    pinMode(MOTOR1_STEP, OUTPUT);
+    pinMode(MOTOR2_STEP, OUTPUT);
+
+    pinMode(POWER_TOGGLE, INPUT_PULLUP);
+
 }
 
 

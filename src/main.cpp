@@ -1,4 +1,7 @@
 #include <Arduino.h>
+#include <Wire.h>
+#include <Adafruit_MPU6050.h>
+#include <Adafruit_Sensor.h>
 
 #define MOTOR1_DIR 22
 #define MOTOR1_STEP 23
@@ -13,7 +16,20 @@
 
 
 
+Adafruit_MPU6050 mpu;
+
+
 void setup(){
+    Serial.begin(115200);
+
+    Wire.begin(MPU_SDA, MPU_SCL);
+
+    if (!mpu.begin(0x68, &Wire)){
+        Serial.println("Unable to find MPU Sensor connection!");
+        while (1) {
+            delay(100);
+        }
+    }
 
 }
 

@@ -3,8 +3,8 @@
 #include <Adafruit_MPU6050.h>
 #include <Adafruit_Sensor.h>
 
-#define MOTOR1_DIR 22
-#define MOTOR1_STEP 23
+#define MOTOR1_DIR 23
+#define MOTOR1_STEP 22
 
 #define MOTOR2_DIR 32
 #define MOTOR2_STEP 33
@@ -17,6 +17,11 @@
 
 
 Adafruit_MPU6050 mpu;
+
+
+const int detection_cycle_delay = 10;
+
+
 
 
 void setup(){
@@ -40,7 +45,11 @@ void setup(){
 
 }
 
+int previous_timer = -1;
 
 void loop(){
+    int current_timer = millis();
+    if ((current_timer - previous_timer) >= detection_cycle_delay){ // Non-Blocking delay
 
+    }
 }

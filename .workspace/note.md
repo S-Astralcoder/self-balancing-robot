@@ -15,3 +15,7 @@ The stepper motor has two coil groups: **Red & Blue** (Group 2) and **Yellow & W
 | Blue | Group 2 | `2A` |
 | Yellow | Group 1 | `1A` |
 | White | Group 1 | `1B` |
+
+## 3. Stepper Motor Operating Limits
+- **Maximum RPM:** `210 RPM` (optimal upper limit).
+- **Behavior Above Limit:** Exceeding 210 RPM causes the stepper motor to vibrate and buzz.

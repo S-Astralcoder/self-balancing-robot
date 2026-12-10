@@ -8,10 +8,12 @@ constexpr int SPEED_MODE_REVS = 20;
 constexpr unsigned int STEP_PULSE_US = 10;
 constexpr unsigned int NORMAL_STEP_INTERVAL_US = 4000;
 constexpr unsigned int SLOW_STEP_INTERVAL_MS = 100;
-constexpr unsigned long MIN_STEP_INTERVAL_US = 500;
+constexpr unsigned long MIN_STEP_INTERVAL_US = 800;
 constexpr unsigned long MAX_STEP_INTERVAL_US = 10000;
+constexpr unsigned long RAMP_START_INTERVAL_US = 2500;
+constexpr int RAMP_STEPS = 200;
 constexpr unsigned long PAUSE_MS = 2000;
-constexpr unsigned long SPEED_PAUSE_MS = 250;
+constexpr unsigned long SPEED_PAUSE_MS = 500;
 
 enum TestMode {
     MODE_AUTO,
@@ -114,12 +116,15 @@ void pollSerialCommands() {
 
 /**
  * Drives the stepper motor for the requested number of steps.
+ * Applies a trapezoidal accel/decel ramp when useDynamicSpeed is true to prevent stalling.
  * Stops early if the user switches test mode over Serial.
  */
 void stepMotor(int steps, bool dirHigh, unsigned long stepIntervalUs, bool useDynamicSpeed = false) {
     TestMode startMode = currentMode;
     digitalWrite(DIR, dirHigh ? HIGH : LOW);
     delayMicroseconds(20); // Allow A4988 DIR setup time before first STEP pulse
+
+    int rampLen = (steps / 2 < RAMP_STEPS) ? (steps / 2) : RAMP_STEPS;
 
     for (int i = 0; i < steps; i++) {
         pollSerialCommands();
@@ -130,7 +135,20 @@ void stepMotor(int steps, bool dirHigh, unsigned long stepIntervalUs, bool useDy
         delayMicroseconds(STEP_PULSE_US);
         digitalWrite(STEP, LOW);
 
-        unsigned long intervalUs = useDynamicSpeed ? speedIntervalUs : stepIntervalUs;
+        unsigned long targetUs = useDynamicSpeed ? speedIntervalUs : stepIntervalUs;
+        unsigned long intervalUs = targetUs;
+
+        if (useDynamicSpeed && targetUs < RAMP_START_INTERVAL_US && rampLen > 0) {
+            if (i < rampLen) {
+                intervalUs = RAMP_START_INTERVAL_US -
+                             ((RAMP_START_INTERVAL_US - targetUs) * (unsigned long)i) / (unsigned long)rampLen;
+            } else if (i >= steps - rampLen) {
+                int decelIdx = i - (steps - rampLen);
+                intervalUs = targetUs +
+                             ((RAMP_START_INTERVAL_US - targetUs) * (unsigned long)decelIdx) / (unsigned long)rampLen;
+            }
+        }
+
         if (intervalUs >= 1000) {
             delay(intervalUs / 1000);
             delayMicroseconds(intervalUs % 1000);

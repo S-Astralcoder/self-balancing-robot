@@ -5,13 +5,13 @@
 #include <math.h>
 
 // I2C pin configuration (ESP32)
-constexpr int I2C_SDA_PIN = 33;
-constexpr int I2C_SCL_PIN = 32;
-constexpr uint32_t I2C_CLOCK_HZ = 400000;
+constexpr int I2C_SDA_PIN = 14;
+constexpr int I2C_SCL_PIN = 27;
+constexpr uint32_t I2C_CLOCK_HZ = 20000;
 
 // Timing constants
-constexpr unsigned long SAMPLE_INTERVAL_US = 10000; // 100 Hz sensor fusion loop
-constexpr unsigned long PRINT_INTERVAL_MS = 50;     // 20 Hz Serial output
+constexpr unsigned long SAMPLE_INTERVAL_US = 100000; // 100 Hz sensor fusion loop
+constexpr unsigned long PRINT_INTERVAL_MS = 500;     // 20 Hz Serial output
 constexpr int CALIBRATION_SAMPLES = 200;
 
 enum OperatingMode {
